@@ -9,6 +9,10 @@ public partial class App : Application
 		InitializeComponent();
 		// The design tokens (Core) as resources, before any page is built.
 		Apps2Samsung.Mobile.Resources.Styles.DesignTheme.Apply(this);
+#if ANDROID
+		// Native Material 3 controls: drop the app's own styles for them (see NativeControls).
+		NativeControls.RemoveImplicitStyles(Resources);
+#endif
 	}
 
 	protected override Window CreateWindow(IActivationState? activationState)

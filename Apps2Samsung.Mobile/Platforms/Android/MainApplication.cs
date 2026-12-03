@@ -11,5 +11,13 @@ public class MainApplication : MauiApplication
 	{
 	}
 
+	public override void OnCreate()
+	{
+		// Material You: native dialogs, pickers and text fields take the wallpaper colours on
+		// Android 12+ (no-op before that).
+		Google.Android.Material.Color.DynamicColors.ApplyToActivitiesIfAvailable(this);
+		base.OnCreate();
+	}
+
 	protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
 }

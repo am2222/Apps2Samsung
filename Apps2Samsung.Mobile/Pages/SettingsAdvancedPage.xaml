@@ -17,14 +17,14 @@
                 <Border Style="{StaticResource Card}" Padding="16,12">
                     <VerticalStackLayout Spacing="8">
                         <Label Text="{l:Localize lblGitHubToken}" FontSize="16" />
-                        <Grid ColumnDefinitions="*,44" ColumnSpacing="8">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{OnPlatform Default=8, Android=0}">
                             <Border Grid.Column="0" Padding="8,0" StrokeThickness="1" StrokeShape="RoundRectangle 6"
                                     Stroke="{DynamicResource HairBrush}"
                                     BackgroundColor="{DynamicResource Surface2Color}">
                                 <Entry x:Name="TokenEntry" IsPassword="True" Placeholder="ghp_xxxxxxxxxxxxxxxxx"
                                        BackgroundColor="Transparent" Unfocused="OnTokenUnfocused" />
                             </Border>
-                            <Button Grid.Column="1" x:Name="TokenEyeBtn" Text="👁" SemanticProperties.Description="{l:Localize lblShowHideToken}" FontSize="16"
+                            <Button Grid.Column="1" x:Name="TokenEyeBtn" Text="👁" IsVisible="{OnPlatform Default=True, Android=False}" SemanticProperties.Description="{l:Localize lblShowHideToken}" FontSize="16"
                                     BackgroundColor="Transparent" BorderWidth="1"
                                     BorderColor="{DynamicResource HairColor}"
                                     TextColor="{DynamicResource InkColor}"

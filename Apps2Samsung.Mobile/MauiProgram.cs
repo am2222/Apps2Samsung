@@ -28,6 +28,12 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+#if ANDROID
+		// Material 3 look on Android: the system font in place of Open Sans (see SystemFontManager).
+		builder.Services.AddSingleton<IFontManager>(sp =>
+			new SystemFontManager(new FontManager(sp.GetRequiredService<IFontRegistrar>(), sp)));
+		NativeControls.UseThemeColors();
+#endif
 
 		// --------------------
 		// Shared Core services

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: the system colours (status bar, splash, native pickers) follow the phone's
+     Material You palette instead of the app's teal in values/colors.xml, like the rest of the app
+     does (Platforms/Android/MaterialYouPalette.cs). The status bar takes the page background, as in
+     other Material 3 apps; values-night-v31 has the dark-theme values. -->
+<resources>
+    <color name="colorPrimary">@android:color/system_accent1_600</color>
+    <color name="colorPrimaryDark">@android:color/system_neutral1_10</color>
+    <color name="colorAccent">@android:color/system_accent1_600</color>
+</resources>

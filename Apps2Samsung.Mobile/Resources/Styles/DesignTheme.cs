@@ -49,7 +49,41 @@ public static class DesignTheme
             app.Resources[name + "Color"] = color;
             app.Resources[name + "Brush"] = new SolidColorBrush(color);
         }
+#if ANDROID
+        // Android 12+: the phone's Material You colours replace the app's own palette.
+        if (OperatingSystem.IsAndroidVersionAtLeast(31))
+        foreach (var (name, color) in MaterialYouPalette.Colors(dark))
+        {
+            app.Resources[name + "Color"] = color;
+            app.Resources[name + "Brush"] = new SolidColorBrush(color);
+        }
+#endif
+        // Roles whose colour differs on Android, where the app follows Material 3: section headers in
+        // the primary colour, segmented controls as an outlined pill instead of a filled track.
+        var android = OperatingSystem.IsAndroid();
+        Alias(app, "GroupTitle", android ? "Accent" : "Muted");
+        Alias(app, "SegmentBar", android ? null : "Fill");
+        Alias(app, "SegmentBarStroke", android ? "Muted" : null);
+        // Icon buttons (close, favourite, reload): a filled circle, or on Android a standard Material
+        // icon button with no container. Also the fill of the quiet badges.
+        Alias(app, "IconButtonFill", android ? null : "Fill");
+        // A screen-filling list (On the TV) on a card, or flush on the page as Android lists are.
+        Alias(app, "ListCard", android ? null : "Surface");
     }
+
+    private static void Alias(Application app, string name, string? token)
+    {
+        var color = token is not null && app.Resources.TryGetValue(token + "Color", out var value) && value is Color c
+            ? c
+            : Colors.Transparent;
+        app.Resources[name + "Color"] = color;
+        app.Resources[name + "Brush"] = new SolidColorBrush(color);
+    }
+
+    /// <summary>The fill of one segment of a segmented control: the chosen one on the surface colour,
+    /// or on Android (Material 3 segmented buttons) on the secondary container.</summary>
+    public static Color SegmentFill(bool selected)
+        => !selected ? Colors.Transparent : ColorOf(OperatingSystem.IsAndroid() ? "AccentSoft" : "Surface");
 
     /// <summary>The colour for a token in the theme in effect, for code that paints without a
     /// page to bind in. Resolved on every call so a theme switch is picked up.</summary>

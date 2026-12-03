@@ -43,7 +43,7 @@
         <Setter Property="FontFamily" Value="OpenSansSemibold"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="BorderWidth" Value="0"/>
-        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="CornerRadius" Value="{OnPlatform Default=6, Android=22}"/>
         <Setter Property="Padding" Value="24,12"/>
         <Setter Property="MinimumHeightRequest" Value="44"/>
         <Setter Property="MinimumWidthRequest" Value="44"/>
@@ -129,7 +129,7 @@
 
     <!-- A round icon button: the page's own action in the top bar (reload, share). -->
     <Style TargetType="Button" x:Key="IconButton">
-        <Setter Property="BackgroundColor" Value="{DynamicResource FillColor}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource IconButtonFillColor}" />
         <Setter Property="TextColor" Value="{DynamicResource InkColor}" />
         <Setter Property="BorderWidth" Value="0" />
         <Setter Property="CornerRadius" Value="18" />
@@ -159,9 +159,9 @@
 
     <!-- A group title over a grouped list, and the footnote under one. -->
     <Style TargetType="Label" x:Key="GroupTitle">
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="{OnPlatform Default=15, Android=14}" />
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
-        <Setter Property="TextColor" Value="{DynamicResource MutedColor}" />
+        <Setter Property="TextColor" Value="{DynamicResource GroupTitleColor}" />
         <Setter Property="Margin" Value="4,10,4,0" />
     </Style>
     <Style TargetType="Label" x:Key="Footnote">
@@ -178,7 +178,7 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceColor}" />
     </Style>
     <Style TargetType="Label" x:Key="RowHint">
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{OnPlatform Default=12, Android=14}" />
         <Setter Property="TextColor" Value="{DynamicResource MutedColor}" />
         <Setter Property="LineBreakMode" Value="WordWrap" />
     </Style>
@@ -186,6 +186,15 @@
         <Setter Property="HeightRequest" Value="1" />
         <Setter Property="Margin" Value="16,0,0,0" />
         <Setter Property="Color" Value="{DynamicResource HairColor}" />
+    </Style>
+    <!-- The track of a segmented control (Navigation / Media, Automatic / Public / Partner): a filled
+         track with the chosen segment raised on it, or on Android a Material 3 outlined pill. -->
+    <Style TargetType="Border" x:Key="SegmentBar">
+        <Setter Property="Padding" Value="{OnPlatform Default=2, Android=0}" />
+        <Setter Property="StrokeThickness" Value="{OnPlatform Default=0, Android=1}" />
+        <Setter Property="StrokeShape" Value="{OnPlatform Default='RoundRectangle 9', Android='RoundRectangle 20'}" />
+        <Setter Property="Stroke" Value="{DynamicResource SegmentBarStrokeBrush}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource SegmentBarColor}" />
     </Style>
     <Style TargetType="Grid" x:Key="SettingRow">
         <Setter Property="ColumnDefinitions" Value="*,Auto" />
